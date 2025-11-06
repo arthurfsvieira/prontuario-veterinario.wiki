@@ -1,2 +1,3 @@
-- [Requisitos Funcionais](Requisitos)
-- [Requisitos Não Funcionais](Requisitos)
+- [Requisitos Funcionais](Requisitos Funcionais)
+
+- [Requisitos Não Funcionais](Requisitos Não Funcionais)
