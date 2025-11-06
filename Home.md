@@ -2,7 +2,4 @@
 
 ## 📚 Sumário
 - [Home](Home)
-- [Requisitos](Requisitos)
-  - [Requisitos Funcionais](Requisitos)
-  - [Requisitos Não Funcionais](Requisitos)
 
