@@ -1,4 +1,4 @@
-# 📚 Documentação Formal da API REST — Prontuário Veterinário
+# 📚 Documentação da API REST — Prontuário Veterinário
 
 ## Sumário
 - [Requisitos Funcionais](#requisitos-funcionais)
