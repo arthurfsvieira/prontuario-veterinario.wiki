@@ -1,4 +1,4 @@
-# 📚 Documentação da API REST — Prontuário Veterinário
+# 📚 Documentação Formal da API REST — Prontuário Veterinário
 
 ## Sumário
 - [Requisitos Funcionais](#requisitos-funcionais)
@@ -40,17 +40,26 @@
 | RNF4| Manutenibilidade | Código modular                 | Separação em camadas (routes, controllers, services, etc)    | Alta       |
 | RNF5| Testabilidade | Testes automatizados            | Scripts de teste automatizados para endpoints principais      | Média      |
 
+
 ## Épicos e User Stories
-| ID   | User Story                                                                 | Prioridade |
-|------|----------------------------------------------------------------------------|------------|
-| EP1  | Como veterinário, quero gerenciar tutores, animais e receitas              | Alta       |
-| EP2  | Como tutor, quero visualizar meus animais e receitas                       | Alta       |
-| US1  | Como veterinário, quero cadastrar tutores para associar animais            | Alta       |
-| US2  | Como veterinário, quero cadastrar animais para tutores                     | Alta       |
-| US3  | Como veterinário, quero cadastrar receitas para animais                    | Alta       |
-| US4  | Como veterinário, quero editar e excluir animais, tutores e receitas       | Média      |
-| US5  | Como tutor, quero visualizar meus próprios animais e receitas              | Alta       |
-| US6  | Como usuário, quero autenticar e acessar rotas conforme meu perfil         | Alta       |
+| ID   | Como (Quem?)         | Quero (O quê?)                                 | Para (Por quê?)                                 | Prioridade |
+|------|----------------------|------------------------------------------------|--------------------------------------------------|------------|
+| EP1  | Veterinário          | Gerenciar tutores                              | Organizar informações dos responsáveis           | Alta       |
+| EP2  | Veterinário          | Gerenciar animais                              | Controlar prontuário dos pacientes               | Alta       |
+| EP3  | Veterinário          | Gerenciar receitas                             | Prescrever e acompanhar tratamentos              | Alta       |
+| EP4  | Veterinário          | Gerenciar usuários (veterinários/tutores)      | Manter controle de acesso                        | Alta       |
+| EP5  | Tutor                | Visualizar meus animais                        | Acompanhar saúde dos meus pets                   | Alta       |
+| EP6  | Tutor                | Visualizar receitas dos meus animais           | Seguir corretamente as prescrições               | Alta       |
+
+### User Stories
+| ID   | Como (Quem?)         | Quero (O quê?)                                 | Para (Por quê?)                                 | Prioridade |
+|------|----------------------|------------------------------------------------|--------------------------------------------------|------------|
+| US1  | Veterinário          | Cadastrar tutores                              | Associar animais a responsáveis                  | Alta       |
+| US2  | Veterinário          | Cadastrar animais                              | Registrar pacientes                              | Alta       |
+| US3  | Veterinário          | Cadastrar receitas                             | Prescrever tratamentos                           | Alta       |
+| US4  | Veterinário          | Editar/excluir animais, tutores e receitas     | Manter dados atualizados                         | Média      |
+| US5  | Tutor                | Visualizar meus próprios animais e receitas    | Acompanhar saúde e tratamentos                   | Alta       |
+| US6  | Usuário (ambos)      | Autenticar e acessar rotas conforme perfil     | Garantir segurança e personalização              | Alta       |
 
 ## Critérios de Aceite
 | Critério | Descrição |
@@ -74,32 +83,63 @@ A história de usuário é considerada pronta para desenvolvimento e testes quan
 ### 1. Épicos e Estimativa Geral de Esforço em Testes
 | Épico | Esforço |
 |-------|---------|
-| EP1   | 8       |
-| EP2   | 5       |
+| EP1   | Alto    |
+| EP2   | Alto    |
+| EP3   | Médio   |
+| EP4   | Médio   |
+| EP5   | Baixo   |
+| EP6   | Baixo   |
 
 ### 2. User Stories e Estimativa de Esforço em Testes
-| Código | Descrição | Esforço |
-|--------|-----------|---------|
-| US1    | Cadastro de tutor | 3 |
-| US2    | Cadastro de animal | 3 |
-| US3    | Cadastro de receita | 2 |
-| US4    | Edição/Exclusão | 2 |
-| US5    | Visualização tutor | 2 |
-| US6    | Autenticação | 2 |
+| ID   | Como (Quem?)         | Quero (O quê?)                                 | Para (Por quê?)                                 | Esforço |
+|------|----------------------|------------------------------------------------|--------------------------------------------------|---------|
+| US1  | Veterinário          | Cadastrar tutores                              | Associar animais a responsáveis                  | Médio   |
+| US2  | Veterinário          | Cadastrar animais                              | Registrar pacientes                              | Médio   |
+| US3  | Veterinário          | Cadastrar receitas                             | Prescrever tratamentos                           | Baixo   |
+| US4  | Veterinário          | Editar/excluir animais, tutores e receitas     | Manter dados atualizados                         | Médio   |
+| US5  | Tutor                | Visualizar meus próprios animais e receitas    | Acompanhar saúde e tratamentos                   | Baixo   |
+| US6  | Usuário (ambos)      | Autenticar e acessar rotas conforme perfil     | Garantir segurança e personalização              | Baixo   |
 
 ### 3. Condições de Teste e Camadas
-| ID | Condição | Resultado Esperado | Camada |
-|----|----------|-------------------|--------|
-| CT1 | POST /tutores com token válido | 201 | API |
-| CT2 | GET /animais/:id por tutor não dono | 403 | API |
-| CT3 | DELETE /receitas/:id por veterinário | 200 | API |
-| CT4 | GET /receitas/:animalId por tutor dono | 200 | API |
-| CT5 | GET /tutores sem token | 401 | API |
+| ID   | User Story Relacionada | Condição | Resultado Esperado | Camada |
+|------|-----------------------|----------|-------------------|--------|
+| CT1  | US1                   | POST /tutores com token válido | 201 | API |
+| CT2  | US5                   | GET /animais/:id por tutor não dono | 403 | API |
+| CT3  | US4                   | DELETE /receitas/:id por veterinário | 200 | API |
+| CT4  | US5                   | GET /receitas/:animalId por tutor dono | 200 | API |
+| CT5  | US6                   | GET /tutores sem token | 401 | API |
 
 ### 4. Missões de Teste Exploratório
-- Test Charter 1: Explore o cadastro de tutores com diferentes dados para descobrir falhas de validação
-- Test Charter 2: Explore a exclusão de entidades e observe efeitos colaterais
-- Test Charter 3: Explore o fluxo de autenticação e manipulação de tokens
+
+**Test Charter 1**
+
+Explore a API de cadastro de tutores
+Com a heurística VADER - Verbs
+Descobrir se métodos HTTP não permitidos retornam erros apropriados.
+
+**Test Charter 2**
+
+Explore endpoints protegidos da API
+Com a heurística VADER - Authorization/Authentication
+Descobrir se tokens inválidos ou ausentes são tratados corretamente.
+
+**Test Charter 3**
+
+Explore a API de cadastro de usuários
+Com a heurística VADER - Data
+Descobrir como a API lida com diferentes tipos e formatos de dados.
+
+**Test Charter 4**
+
+Explore cenários de falha na API
+Com a heurística VADER - Errors
+Descobrir se erros de negócio e validação são tratados corretamente.
+
+**Test Charter 5**
+
+Explore a performance da API
+Com a heurística VADER - Responsiveness
+Descobrir se os tempos de resposta estão dentro do esperado.
 
 ### 5. Testes Não-Funcionais
 | Tipo | Teste | Resultado Esperado |
@@ -166,5 +206,3 @@ _(Em branco, implementação em breve)_
 
 ## Métricas de Qualidade
 _(Em branco, implementação em breve)_
-
-
