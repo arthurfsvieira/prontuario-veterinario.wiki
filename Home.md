@@ -81,24 +81,53 @@ A história de usuário é considerada pronta para desenvolvimento e testes quan
 ## Plano e Estratégia de Testes
 
 ### 1. Épicos e Estimativa Geral de Esforço em Testes
-| Épico | Esforço |
-|-------|---------|
-| EP1   | Alto    |
-| EP2   | Alto    |
-| EP3   | Médio   |
-| EP4   | Médio   |
-| EP5   | Baixo   |
-| EP6   | Baixo   |
+| Épico | Descrição | Esforço |
+|-------|-----------|---------|
+| EP1   | Gerenciar tutores (criação, listagem, visualização, exclusão) | Alto    |
+| EP2   | Gerenciar animais (criação, listagem, visualização, edição, exclusão) | Alto    |
+| EP3   | Gerenciar receitas (criação, listagem, exclusão) | Médio   |
+| EP4   | Gerenciar usuários (autenticação, controle de acesso) | Médio   |
+| EP5   | Visualizar animais (tutor) | Baixo   |
+| EP6   | Visualizar receitas (tutor) | Baixo   |
 
-### 2. User Stories e Estimativa de Esforço em Testes
-| ID   | Como (Quem?)         | Quero (O quê?)                                 | Para (Por quê?)                                 | Esforço |
-|------|----------------------|------------------------------------------------|--------------------------------------------------|---------|
-| US1  | Veterinário          | Cadastrar tutores                              | Associar animais a responsáveis                  | Médio   |
-| US2  | Veterinário          | Cadastrar animais                              | Registrar pacientes                              | Médio   |
-| US3  | Veterinário          | Cadastrar receitas                             | Prescrever tratamentos                           | Baixo   |
-| US4  | Veterinário          | Editar/excluir animais, tutores e receitas     | Manter dados atualizados                         | Médio   |
-| US5  | Tutor                | Visualizar meus próprios animais e receitas    | Acompanhar saúde e tratamentos                   | Baixo   |
-| US6  | Usuário (ambos)      | Autenticar e acessar rotas conforme perfil     | Garantir segurança e personalização              | Baixo   |
+
+### 2. User Stories e Estimativa de Esforço em Testes (Formato Gherkin)
+
+**US1: Cadastro de tutores**
+Como veterinário
+Quero cadastrar tutores
+Para associar animais a responsáveis
+Esforço: Médio
+
+**US2: Cadastro de animais**
+Como veterinário
+Quero cadastrar animais
+Para registrar pacientes
+Esforço: Médio
+
+**US3: Cadastro de receitas**
+Como veterinário
+Quero cadastrar receitas
+Para prescrever tratamentos
+Esforço: Baixo
+
+**US4: Edição/Exclusão de entidades**
+Como veterinário
+Quero editar e excluir animais, tutores e receitas
+Para manter dados atualizados
+Esforço: Médio
+
+**US5: Visualização de animais e receitas (tutor)**
+Como tutor
+Quero visualizar meus próprios animais e receitas
+Para acompanhar saúde e tratamentos
+Esforço: Baixo
+
+**US6: Autenticação e controle de acesso**
+Como usuário (veterinário ou tutor)
+Quero autenticar e acessar rotas conforme meu perfil
+Para garantir segurança e personalização
+Esforço: Baixo
 
 ### 3. Condições de Teste e Camadas
 | ID   | User Story Relacionada | Condição | Resultado Esperado | Camada |
@@ -142,18 +171,24 @@ Com a heurística VADER - Responsiveness
 Descobrir se os tempos de resposta estão dentro do esperado.
 
 ### 5. Testes Não-Funcionais
-| Tipo | Teste | Resultado Esperado |
-|------|-------|-------------------|
-| Segurança | Acesso sem token | 401 |
-| Performance | Resposta em até 2s | <=2s |
-| Usabilidade | Swagger acessível | /docs responde 200 |
+| Tipo        | Teste                                                                 | Resultado Esperado |
+|-------------|-----------------------------------------------------------------------|-------------------|
+| Segurança   | Acesso a endpoints protegidos sem token                               | Deve retornar 401 Unauthorized, sem expor dados sensíveis |
+| Segurança   | Tentativa de acesso com token inválido ou expirado                    | Deve retornar 401 Unauthorized, mensagem clara de erro |
+| Performance | Carga de 100 requisições simultâneas em POST /animais                 | 95% das respostas em até 2 segundos, sem queda do serviço |
+| Performance | Listagem de 1000 animais em GET /animais                              | Resposta em até 2 segundos, sem degradação perceptível |
+| Usabilidade | Documentação Swagger acessível e compreensível                        | /docs responde 200, exemplos claros, schemas completos |
+| Usabilidade | Mensagens de erro padronizadas e amigáveis                            | Mensagens de erro em JSON, campo "message" descritivo, sem stacktrace |
 
 ### 6. Automação de Testes
-| ID | Condição | Resultado Esperado | Camada |
-|----|----------|-------------------|--------|
-| AT1 | Criação e deleção de entidades | 201/200 | API |
-| AT2 | Login e uso de token | 200 | API |
-| AT3 | Fluxo completo CRUD | 200/201/204 | API |
+| ID  | User Story Relacionada | Condição de Teste Automatizado | Resultado Esperado | Camada |
+|-----|------------------------|-------------------------------|--------------------|--------|
+| US1 | Cadastro de tutores    | Dado que sou veterinário autenticado, quando envio POST /tutores com dados válidos, então recebo 201 e tutor criado | 201, tutor criado | API |
+| US2 | Cadastro de animais    | Dado que sou veterinário autenticado, quando envio POST /animais com dados válidos, então recebo 201 e animal criado | 201, animal criado | API |
+| US3 | Cadastro de receitas   | Dado que sou veterinário autenticado, quando envio POST /receitas com dados válidos, então recebo 201 e receita criada | 201, receita criada | API |
+| US4 | Edição/Exclusão        | Dado que sou veterinário autenticado, quando envio PUT/DELETE em entidades existentes, então recebo 200 e entidade alterada/removida | 200, entidade alterada/removida | API |
+| US5 | Visualização (tutor)   | Dado que sou tutor autenticado, quando acesso GET /animais/:id e GET /receitas/:animalId dos meus animais, então recebo 200 e dados corretos | 200, dados corretos | API |
+| US6 | Autenticação           | Dado que envio POST /auth/login com credenciais válidas, então recebo 200 e token JWT; quando acesso rota protegida sem token, recebo 401 | 200 com token, 401 sem token | API |
 
 ### 7. Mapeamento dos Dados de Teste
 - Testes Manuais e Automatizados do tipo API Rest/Swagger
@@ -177,26 +212,7 @@ Uma história de usuário é considerada concluída quando:
 
 ## Swagger
 - A documentação da API está disponível em `/docs` após rodar o projeto.
-- Para rodar a API:
-  1. Instale dependências: `npm install`
-  2. Inicie: `npm start`
-- Endpoints disponíveis:
-  - POST /auth/login
-  - POST /veterinarios
-  - DELETE /veterinarios/{id}
-  - POST /tutores
-  - GET /tutores
-  - GET /tutores/{id}
-  - DELETE /tutores/{id}
-  - POST /animais
-  - GET /animais
-  - GET /animais/{id}
-  - PUT /animais/{id}
-  - DELETE /animais/{id}
-  - POST /receitas
-  - GET /receitas/{animalId}
-  - DELETE /receitas/{id}
-- Dica: Use o Swagger UI para testar e visualizar exemplos de payloads e respostas.
+- Demais instruções em Readme.
 
 ## Web
 _(Em branco, implementação em breve)_
